@@ -1,105 +1,71 @@
-## What's this fork even about?
+# MaxGram
 
-It's fork of [AyuGram for Android](https://github.com/AyuGram/AyuGram4A) without proprietary features.
+<p align="center">
+  <strong>Android-клиент на базе AyuGram4A</strong><br>
+  Персональный экспериментальный форк с отдельным названием и собственной сборкой.
+</p>
 
-Other information about original project you can find [here](https://github.com/AyuGram/AyuGram4A/blob/rewrite/README.md)
+<p align="center">
+  <a href="https://github.com/quildeesaw-hash/MaxGram/actions/workflows/release.yml">
+    <img src="https://github.com/quildeesaw-hash/MaxGram/actions/workflows/release.yml/badge.svg?branch=no-ayusync" alt="Build MaxGram APK">
+  </a>
+  <a href="https://github.com/quildeesaw-hash/MaxGram/commits/no-ayusync">
+    <img src="https://img.shields.io/github/last-commit/quildeesaw-hash/MaxGram/no-ayusync?label=last%20commit" alt="Last commit">
+  </a>
+  <a href="https://github.com/quildeesaw-hash/MaxGram">
+    <img src="https://img.shields.io/github/repo-size/quildeesaw-hash/MaxGram?label=repository%20size" alt="Repository size">
+  </a>
+</p>
 
-## How to build
+---
 
-Build instruction differs from [AyuGram](https://github.com/AyuGram/AyuGram4A) because you can't compile original project because of ["lack of some proprietary files"](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram/tree/rewrite/TMessagesProj/src/main/java/com/radolyn/ayugram/proprietary)
+## О проекте
 
-There's two ways to compile AyuGram:
+**MaxGram** — неофициальный Android-форк, основанный на [AyuGram4A](https://github.com/AyuGram/AyuGram4A) (ветка rewrite). Проект собирается отдельно под названием MaxGram.
 
-1. [Using Android Command Line Tools](#build-via-android-command-line-tools)
-2. [Using Android Studio](#build-via-android-studio)
+> Проект находится в разработке. Возможны ошибки, нестабильная работа и изменения без предварительного уведомления.
 
-### Build via Android Command Line Tools
+## Статус сборки
 
-Ensure you have installed [Android Command Line Tools](https://developer.android.com/tools)
+Каждый push в ветку `no-ayusync` запускает GitHub Actions. Workflow собирает release APK универсальной архитектуры.
 
-1. **Clone this repository**
+- **Проверить сборку:** [GitHub Actions](https://github.com/quildeesaw-hash/MaxGram/actions/workflows/release.yml)
+- **Последние запуски:** [Все сборки](https://github.com/quildeesaw-hash/MaxGram/actions?query=branch%3Ano-ayusync)
+- **Скачать APK:** откройте успешный запуск (зелёная галочка), найдите раздел **Artifacts** и скачайте `MaxGram-universal-APK`.
 
-   `git clone https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram.git`
+Артефакты сборки временные и доступны ограниченное время. Если сборка завершилась с ошибкой, APK для этого запуска не публикуется.
 
-2. **Navigate to repository**
+## Как получить APK
 
-   `cd NotSoAndroidAyuGram`
+1. Перейдите на страницу [GitHub Actions](https://github.com/quildeesaw-hash/MaxGram/actions/workflows/release.yml).
+2. Откройте последний запуск со статусом **Success**.
+3. Прокрутите страницу до блока **Artifacts**.
+4. Скачайте архив `MaxGram-universal-APK` и распакуйте его.
+5. Установите APK на Android.
 
-3. **Create "local.properties" and add "sdk.dir" variable**
+## Сборка вручную
 
-   ```
-   sdk.dir=/path/to/android-sdk
-   ```
+Для самостоятельной сборки потребуется Android SDK, JDK 17 и настроенное окружение проекта.
 
-4. **Generate signing keys**
+```bash
+git clone -b no-ayusync https://github.com/quildeesaw-hash/MaxGram.git
+cd MaxGram
+./gradlew assembleAfatRelease
+```
 
-   Command example: `keytool -genkey -v -keystore release-key.keystore -alias release-key-alias -keyalg RSA -keysize 2048 -validity 10000`
+## Основа и благодарности
 
-5. **Put generated .keystore file to TMessagesProj/config/extera.jks**
+MaxGram основан на открытом проекте [AyuGram4A](https://github.com/AyuGram/AyuGram4A). Спасибо авторам исходного проекта и разработчикам проектов, на которых он опирается.
 
-   `mv release-key.keystore TMessagesProj/config/extera.jks`
+## Важно
 
-6. **Create API_KEYS file with following content**
+- MaxGram — независимый неофициальный проект.
+- Проект не связан с Telegram или командой AyuGram.
+- Названия и товарные знаки соответствующих проектов принадлежат их владельцам.
+- Используйте тестовые сборки на свой риск.
 
-   ```
-   APP_ID = 6
-   APP_HASH = "eb06d4abfb49dc3eeb1aeb98ae0f581e"
-   MAPS_V2_API = <...>
+---
 
-   SIGNING_KEY_PASSWORD = myPassword
-   SIGNING_KEY_ALIAS = release-key-alias
-   SIGNING_KEY_STORE_PASSWORD = myPassword
-   ```
-
-7. **Get Google Firebase "google-services.json" configuration file**
-
-   It's required... So just generate it using [this instruction](https://firebase.google.com/docs/android/setup)
-
-8. **Add "google-services.json" to this project**
-
-   Put this file into `TMessageProj/google-services.json`
-
-9. **Build APK!**
-
-   Build APK using `./gradlew <Task name>`
-
-   If you're not sure about your devices ABI,
-   just build using `./gradlew assembleAfat`
-
-   | Task name | Output APK ABI |
-   | :-------- | :---------- |
-   | assembleAfat | **(Recomended)** **"universal apk"** that can be used on all devices |
-   | assembleArm64 | **arm64-v8a** |
-   | assembleArmv7 | **armeabi-v7a** |
-   | assembleX64 | **x86_64** |
-   | assembleX86 | **x86** |
-
-   Other tasks can be listed using `./gradlew tasks`
-
-### Build via Android Studio
-
-Android studio can be downloaded [here](https://developer.android.com/studio)
-
-1. Clone this repository
-2. Open the project in Android Studio. It should be opened, **not imported**
-3. [Generate](https://firebase.google.com/docs/android/setup) and replace `google-services.json` ([he](https://github.com/ZavaruKitsu) don't want to see crash reports from your app...)
-4. Generate signing keys and fill API_KEYS
-5. Build it!
-
-## AyuGram Localization
-
-[![Crowdin](https://badges.crowdin.net/ayugram/localized.svg)](https://crowdin.com/project/ayugram)
-[![Crowdin](https://badges.crowdin.net/exteralocales/localized.svg)](https://crowdin.com/project/exteralocales)
-
-We have our own **[Crowdin](https://crowdin.com/project/ayugram)**.
-
-But since **AyuGram** is based on **exteraGram**, also join their project
-at **[Crowdin](https://crowdin.com/project/exteralocales)**!
-
-## Credits
-
-- **[exteraGram](https://github.com/exteraSquad/exteraGram)**
-- [Telegraher](https://github.com/nikitasius/Telegraher)
-- [Cherrygram](https://github.com/arsLan4k1390/Cherrygram)
-- [Nagram](https://github.com/NextAlone/Nagram)
-- [Telegram FOSS](https://github.com/Telegram-FOSS-Team/Telegram-FOSS)
+<p align="center">
+  <sub>MaxGram · Android · Community build</sub>
+</p>
