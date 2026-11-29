@@ -1,17 +1,23 @@
 ## What's this fork even about?
 
-It's fork of [AyuGram for Android](https://github.com/AyuGram/AyuGram4A) without proprietary features.
+It's fork of [AyuGram for Android](https://github.com/AyuGram/AyuGram4A) ~~"without proprietary"~~ with no hidden source files and with **full code transparency unlike [original project](https://github.com/AyuGram/AyuGram4A)**. If you don't trust Github Actions, just [build apk by yourself](#where-do-i-find-apk)!
+
+The differences between original project and this fork:
+1. [Reverse engineered source files that was hidden in private repository](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram/tree/rewrite/TMessagesProj/src/main/java/com/radolyn/ayugram/proprietary)
+2. You can build that application by yourself and forget about "implementing AyuHistoryHook and AyuMessageUtils"
+2. AyuStinc(Sync) removed
+3. [You can download APK directly from this repository](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram/actions)
 
 Other information about original project you can find [here](https://github.com/AyuGram/AyuGram4A/blob/rewrite/README.md)
 
-## How to build
+## Where do i find APK?
 
-Build instruction differs from [AyuGram](https://github.com/AyuGram/AyuGram4A) because you can't compile original project because of ["lack of some proprietary files"](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram/tree/rewrite/TMessagesProj/src/main/java/com/radolyn/ayugram/proprietary)
+There's multiple ways to get AyuGram:
 
-There's two ways to compile AyuGram:
-
-1. [Using Android Command Line Tools](#build-via-android-command-line-tools)
-2. [Using Android Studio](#build-via-android-studio)
+1. **[Download builded .apk from Github Actions](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram/actions)**
+2. [Build it using Android Command Line Tools](#build-via-android-command-line-tools)
+3. [Build it using Github Actions](#set-up-github-actions)
+3. [Build it using Android Studio](#build-via-android-studio)
 
 ### Build via Android Command Line Tools
 
@@ -75,6 +81,21 @@ Ensure you have installed [Android Command Line Tools](https://developer.android
    | assembleX86 | **x86** |
 
    Other tasks can be listed using `./gradlew tasks`
+
+### Set up Github Actions
+
+#### You can generate base64 string via:
+- Linux terminal: `base64 <filename>`
+- Powershell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("<filename>"))`
+
+1. Generate keystore file [(it's <u>4th step</u> from the command line tools build instruction)](#build-via-android-command-line-tools) and [convert it into base64](#you-can-generate-base64-string-via)
+2. Generate google-services.json file and [convert it into base64](#you-can-generate-base64-string-via)
+3. [Go to repository settings > Secrets and variables > Actions](https://docs.github.com/en/actions/security-guides/encrypted-secrets#creating-encrypted-secrets-for-a-repository)
+4. Add **SIGNING_KEYSTORE_FILE_IN_BASE64** secret with **base64 string generated from <u>1st step</u>**
+5. Add **GOOGLE_SERVICES_JSON_FILE_IN_BASE64** secret with **base64 string generated from <u>2nd step</u>**
+6. Add **SIGNING_KEY_PASSWORD** secret with **keystore file password** value
+7. Add **SIGNING_KEY_ALIAS** secret with **keystore alias name** value
+8. Now you're ready to [run build workflow](https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow#running-a-workflow)!
 
 ### Build via Android Studio
 
